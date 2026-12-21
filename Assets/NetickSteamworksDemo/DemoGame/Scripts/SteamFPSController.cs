@@ -110,7 +110,7 @@ namespace Netick.Examples.Steam
             _CC.Move((Velocity + 15f * Vector3.down) * Sandbox.FixedDeltaTime);
 
             if (IsStateOwner && input.ShootInput && !duplicated
-                && Sandbox.ObjectCount < Sandbox.Config.MaxObjects - Sandbox.Config.MaxPeers)
+                && Sandbox.ObjectCount < Sandbox.Config.MaxObjects - Sandbox.Config.MaxPlayers)
             {
                 Vector3 direction = Quaternion.Euler(YawPitch.y, YawPitch.x, 0) * Vector3.forward;
                 var ball = Sandbox.NetworkInstantiate(_ballPrefab, transform.position + Vector3.up + direction, Quaternion.identity);

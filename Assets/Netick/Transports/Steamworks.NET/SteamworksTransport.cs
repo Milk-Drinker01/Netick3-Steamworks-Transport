@@ -30,7 +30,7 @@ namespace Netick.Transports.Steamworks
         private Callback<LobbyChatUpdate_t> _onMemberChange;
         private bool _checkMembers;
         private int _nextId;
-        private bool _dialFailed;
+        private ulong? _failedDialTarget;
 
         private int _port;
 
@@ -127,7 +127,7 @@ namespace Netick.Transports.Steamworks
             _connections.Clear();
             _connected.Clear();
             _changes.Clear();
-            _dialFailed = false;
+            _failedDialTarget = null;
             _host = null;
         }
 
@@ -142,7 +142,7 @@ namespace Netick.Transports.Steamworks
 
             if (!ulong.TryParse(address, out ulong id) || !new CSteamID(id).IsValid() || (InRoom && id != RoomOwner))
             {
-                _dialFailed = true;
+                _failedDialTarget = 0;
                 return;
             }
 
@@ -151,7 +151,7 @@ namespace Netick.Transports.Steamworks
             var handle = SteamNetworkingSockets.ConnectP2P(ref identity, port, 0, Array.Empty<SteamNetworkingConfigValue_t>());
             if (handle == HSteamNetConnection.Invalid)
             {
-                _dialFailed = true;
+                _failedDialTarget = id;
                 return;
             }
 
@@ -251,6 +251,13 @@ namespace Netick.Transports.Steamworks
             if (_connected.Remove(connection.Id))
                 _host.TransportDisconnected(connection.Id);
             else if (connection.Outgoing)
+                ReportDialFailure(connection.PlayerSteamID, reason);
+        }
+
+        private void ReportDialFailure(ulong target, ConnectionFailedReason reason)
+        {
+            // a retry to the old host can finish after the lobby changes owners
+            if (!InRoom || target == 0 || target == RoomOwner)
                 _host.TransportConnectFailed(reason);
         }
 
@@ -271,10 +278,10 @@ namespace Netick.Transports.Steamworks
 
         public unsafe void Poll()
         {
-            if (_dialFailed)
+            if (_failedDialTarget is ulong target)
             {
-                _dialFailed = false;
-                _host.TransportConnectFailed(ConnectionFailedReason.Refused);
+                _failedDialTarget = null;
+                ReportDialFailure(target, ConnectionFailedReason.Refused);
             }
 
             while (_changes.TryDequeue(out var change))

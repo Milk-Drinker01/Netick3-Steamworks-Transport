@@ -8,7 +8,7 @@
         "com.unity.burst": "1.8.12",
         "com.unity.nuget.mono-cecil": "1.11.4"
       },
-      "hash": "7601119162e2e9d5a777533b10cbdd0c13431694"
+      "hash": "5f0c931c787af32bce8f3fd2fd02d3e56a7ac9d6"
     },
     "com.rlabrecque.steamworks.net": {
       "version": "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#2025.165.0",

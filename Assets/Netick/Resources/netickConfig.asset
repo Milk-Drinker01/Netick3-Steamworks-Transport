@@ -20,8 +20,7 @@ MonoBehaviour:
   - Assets
   TickRate: 30
   MaxAllowedTimestep: 0.2
-  MaxConnections: 15
-  MaxPeers: 16
+  MaxPlayers: 16
   HostMigration: 0
   MigrationSnapshotSeconds: 1
   MigrationReconnectSeconds: 10

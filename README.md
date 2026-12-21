@@ -6,13 +6,15 @@ Steamworks.NET transports and a Steam lobby demo for Netick 3. The same scene su
 
 Install Unity 6000.3.19f1, Git and the Steam desktop client. Make sure `git --version` works in a terminal. If you installed Git while Unity Hub was running, fully exit the Hub and restart it.
 
-Open the cloned project in Unity. Package Manager installs [Netick for GameObjects](https://github.com/NetickNetworking/NetickForGameObjects), [Steamworks.NET 2025.165.0](https://github.com/rlabrecque/Steamworks.NET/releases/tag/2025.165.0), Unity Pipeline and URP. The demo includes [SteamManager](Assets/Scripts/Steamworks.NET/SteamManager.cs) and its scene reference.
+Open the cloned project in Unity. Package Manager installs [Netick for GameObjects 0.5.2](https://github.com/NetickNetworking/NetickForGameObjects/tree/5f0c931c787af32bce8f3fd2fd02d3e56a7ac9d6), [Steamworks.NET 2025.165.0](https://github.com/rlabrecque/Steamworks.NET/releases/tag/2025.165.0), Unity Pipeline and URP. The demo includes [SteamManager](Assets/Scripts/Steamworks.NET/SteamManager.cs) and its scene reference.
+
+Keep `Packages/packages-lock.json` in Git so all peers use the same Netick revision. After updating Netick, restart the Unity Editor to load the new native library.
 
 If you previously imported Steamworks.NET manually, move the old `Assets/com.rlabrecque.steamworks.net` folder outside the project before opening this version. Keep `Assets/Scripts/Steamworks.NET/SteamManager.cs` and its `.meta` file.
 
 ## Demo
 
-1. Sign in to Steam. The included `steam_appid.txt` uses App ID 480.
+1. Sign in to Steam. In the editor, SteamManager reads App ID 480 from the project's `steam_appid.txt` before initializing Steam.
 2. Open `Assets/NetickSteamworksDemo/SteamNetick.unity` after Unity finishes importing the packages.
 3. Press Play and select a network mode before creating a public, friends-only or private lobby. The demo starts a session when you create the lobby.
 4. Join from a second machine with a different Steam account. Use the lobby list, a Steam invite or the `+connect_lobby` launch argument. The lobby supplies the mode, port and session ID.
@@ -41,7 +43,7 @@ For a local Windows build, copy `steam_appid.txt` next to the executable before 
 1. Run the same build on three machines with three different Steam accounts. Create a private lobby with Host migration enabled and invite the other two players.
 2. Move each player and shoot a ball. The host should see two connections and each client should see one.
 3. Have the host press Escape and choose **Leave Lobby**. Once Steam picks the next owner, the two remaining players should each have one connection, retain control of their own player and see the ball.
-4. Invite the original host back. Check that the returning player can move and shoot, then use **End Session** and **Start Session** to check the menu and camera reset.
+4. Invite the original host back. Check that the returning player can move, shoot and see the balls they fired before leaving. Repeat the handoff a few times. Then use **End Session** and **Start Session** to check the menu and camera reset.
 5. Repeat with Shared P2P. All three peers should initially see two connections each.
 
 ## Using the transports

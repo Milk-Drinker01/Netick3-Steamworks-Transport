@@ -87,6 +87,16 @@ public class SteamManager : MonoBehaviour {
 			Debug.LogError("[Steamworks.NET] DllCheck Test returned false, One or more of the Steamworks binaries seems to be the wrong version.", this);
 		}
 
+#if UNITY_EDITOR
+		// the editor can inherit another game's steam id
+		var appIdPath = System.IO.Path.Combine(Application.dataPath, "..", "steam_appid.txt");
+		var appId = System.IO.File.Exists(appIdPath) ? System.IO.File.ReadAllText(appIdPath).Trim() : null;
+		if (uint.TryParse(appId, out var id) && id != 0) {
+			System.Environment.SetEnvironmentVariable("SteamAppId", appId);
+			System.Environment.SetEnvironmentVariable("SteamGameId", appId);
+		}
+#endif
+
 		try {
 			// If Steam is not running or the game wasn't started through Steam, SteamAPI_RestartAppIfNecessary starts the
 			// Steam client and also launches this game again if the User owns it. This can act as a rudimentary form of DRM.
