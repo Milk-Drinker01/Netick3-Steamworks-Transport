@@ -13,8 +13,11 @@
 Assets/Netick/Resources/*
 !Assets/Netick/Resources/netickConfig.asset
 !Assets/Netick/Resources/netickConfig.asset.meta
-Assets/com.rlabrecque.steamworks.net/*
+Assets/com.rlabrecque.steamworks.net/
+Assets/com.rlabrecque.steamworks.net.meta
 Assets/Scripts/*
+!Assets/Scripts/Steamworks.NET.meta
+!Assets/Scripts/Steamworks.NET/
 
 # MemoryCaptures can get excessive in size.
 # They also could contain extremely sensitive data

@@ -2,15 +2,18 @@
 
 Steamworks.NET transports and a Steam lobby demo for Netick 3. The same scene supports host/client and shared peer-to-peer sessions.
 
-## Requirements
-- Unity 6000.3.19f1 with URP
-- [Netick for GameObjects](https://github.com/NetickNetworking/NetickForGameObjects) and Unity Pipeline, installed through the package manifest
-- [Steamworks.NET](https://github.com/rlabrecque/Steamworks.NET) 2025.163.0 and [SteamManager](https://github.com/rlabrecque/Steamworks.NET-SteamManager), excluded from Git
+## Setup
+
+Install Unity 6000.3.19f1, Git and the Steam desktop client. Make sure `git --version` works in a terminal. If you installed Git while Unity Hub was running, fully exit the Hub and restart it.
+
+Open the cloned project in Unity. Package Manager installs [Netick for GameObjects](https://github.com/NetickNetworking/NetickForGameObjects), [Steamworks.NET 2025.165.0](https://github.com/rlabrecque/Steamworks.NET/releases/tag/2025.165.0), Unity Pipeline and URP. The demo includes [SteamManager](Assets/Scripts/Steamworks.NET/SteamManager.cs) and its scene reference.
+
+If you previously imported Steamworks.NET manually, move the old `Assets/com.rlabrecque.steamworks.net` folder outside the project before opening this version. Keep `Assets/Scripts/Steamworks.NET/SteamManager.cs` and its `.meta` file.
 
 ## Demo
 
-1. On a fresh clone, import Steamworks.NET into `Assets/com.rlabrecque.steamworks.net` and SteamManager into `Assets/Scripts/Steamworks.NET`. Keep the original `.meta` files so Unity resolves the scene references.
-2. Start Steam and open `Assets/NetickSteamworksDemo/SteamNetick.unity`. The included `steam_appid.txt` uses App ID 480.
+1. Sign in to Steam. The included `steam_appid.txt` uses App ID 480.
+2. Open `Assets/NetickSteamworksDemo/SteamNetick.unity` after Unity finishes importing the packages.
 3. Press Play and select a network mode before creating a public, friends-only or private lobby. The demo starts a session when you create the lobby.
 4. Join from a second machine with a different Steam account. Use the lobby list, a Steam invite or the `+connect_lobby` launch argument. The lobby supplies the mode, port and session ID.
 5. Use WASD or the arrow keys to move, Left Shift to sprint, the mouse to look and left click to shoot. Escape releases the cursor for the lobby controls.
