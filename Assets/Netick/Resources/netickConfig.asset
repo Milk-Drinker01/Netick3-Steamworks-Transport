@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01827a3cd826fb140889b87ced6c9c93, type: 3}
+  m_Name: netickConfig
+  m_EditorClassIdentifier: 
+  Prefabs:
+  - {fileID: 9158725208750898851, guid: 8737edaa406f70f45be2791a7efe89e5, type: 3}
+  - {fileID: 3264740604199357219, guid: d66d5a97430d3364890108321123b309, type: 3}
+  AutoGetPrefabs: 1
+  PrefabFolders:
+  - Assets
+  TickRate: 30
+  MaxAllowedTimestep: 0.2
+  MaxConnections: 15
+  MaxPeers: 16
+  HostMigration: 0
+  MigrationSnapshotSeconds: 1
+  MigrationReconnectSeconds: 10
+  MigrationWaitSeconds: 20
+  MaxObjects: 512
+  MaxStateBytesPerTick: 15000
+  StateAllocatorBlockSize: 131072
+  MetaAllocatorBlockSize: 1048576
+  Predict: 1
+  MaxPredictedTicks: 64
+  SyncDivisor: 1
+  PhysicsPrediction: 0
+  PhysicsType: 1
+  InvokeRenderInHeadless: 0
+  InvokeDestroyOnShutdown: 0
+  InvokeUpdate: 1
+  RenderInvokeOrder: 1
+  MaxAdditiveScenes: 4
+  InterpolateLocalRigidbodies: 1
+  EnableLogging: 1
+  IncludeInactiveObjects: 0
