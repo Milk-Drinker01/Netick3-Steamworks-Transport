@@ -1,14 +1,14 @@
 {
   "dependencies": {
     "com.karrar.netick.gameobjects": {
-      "version": "https://github.com/NetickNetworking/NetickForGameObjects.git",
+      "version": "https://github.com/NetickNetworking/NetickForGameObjects.git#v0.5.4",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.unity.burst": "1.8.12",
         "com.unity.nuget.mono-cecil": "1.11.4"
       },
-      "hash": "5f0c931c787af32bce8f3fd2fd02d3e56a7ac9d6"
+      "hash": "9b5a81a5dca13305804385b64ecadaa02dbbd1ee"
     },
     "com.rlabrecque.steamworks.net": {
       "version": "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#2025.165.0",

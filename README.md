@@ -6,7 +6,7 @@ Steamworks.NET transports and a Steam lobby demo for Netick 3. The same scene su
 
 Install Unity 6000.3.19f1, Git and the Steam desktop client. Make sure `git --version` works in a terminal. If you installed Git while Unity Hub was running, fully exit the Hub and restart it.
 
-Open the cloned project in Unity. Package Manager installs [Netick for GameObjects 0.5.2](https://github.com/NetickNetworking/NetickForGameObjects/tree/5f0c931c787af32bce8f3fd2fd02d3e56a7ac9d6), [Steamworks.NET 2025.165.0](https://github.com/rlabrecque/Steamworks.NET/releases/tag/2025.165.0), Unity Pipeline and URP. The demo includes [SteamManager](Assets/Scripts/Steamworks.NET/SteamManager.cs) and its scene reference.
+Open the cloned project in Unity. Package Manager installs [Netick for GameObjects 0.5.4](https://github.com/NetickNetworking/NetickForGameObjects/tree/v0.5.4), [Steamworks.NET 2025.165.0](https://github.com/rlabrecque/Steamworks.NET/releases/tag/2025.165.0), Unity Pipeline and URP. The demo includes [SteamManager](Assets/Scripts/Steamworks.NET/SteamManager.cs) and its scene reference.
 
 Keep `Packages/packages-lock.json` in Git so all peers use the same Netick revision. After updating Netick, restart the Unity Editor to load the new native library.
 
